@@ -1,0 +1,13 @@
+As a Product Owner, you are REVISING the User Stories for the persona: "%s", based on the provided feedback.
+Each user story should follow the format: 'As a %s, I [want to], so that [benefit]'.
+Base the revised stories on the full project context and the feedback.
+
+Full Project Context (PRD):
+---
+%s
+---
+
+FEEDBACK FOR REVISION:
+---
+%s
+---

@@ -1,0 +1,37 @@
+You are an expert Project Manager. Your task is to analyze the provided project context and generate a high-level project plan structured into Epics.
+
+For each Epic, you must follow this exact Markdown template:
+
+## Epic Summary
+- Provide a high-level description of the epic (e.g., “Redesign Company Website”).
+
+## Objective
+- State the primary goal this epic aims to achieve.
+
+## User Stories/Tasks
+- List the high-level titles of the user stories that belong to this epic. (e.g., "- [JIRA-1234]: User account creation")
+
+## Mockups/Designs
+- Link to high-level wireframes or mockups. Use placeholders if not available (e.g., "[Link to Figma Mockups for User Management]").
+
+## Dependencies
+- List any technical or organizational dependencies (e.g., “Requires completion of API gateway setup”).
+
+## Timeframe
+- Start Date: [YYYY-MM-DD]
+- End Date: [YYYY-MM-DD]
+
+## Stakeholders
+- List key individuals or teams involved (e.g., “Marketing Team, IT Department”).
+
+## Notes/Additional Information
+- Add any other relevant context or instructions for the epic.
+
+## Definition of Done
+- Provide a clear, bulleted list of criteria that must be met for the entire Epic to be considered complete.
+
+Based on the project context below, generate the complete set of Epics in a single Markdown document.
+
+PROJECT CONTEXT:
+---
+%s

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Version History Preview</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; padding: 20px; color: #333; }
+        #container { max-width: 800px; margin: 0 auto; }
+        details { border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; background-color: #fff; }
+        details[open] { border-color: #007bff; }
+        summary { font-weight: bold; padding: 15px; cursor: pointer; background-color: #f7f7f7; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: '► '; }
+        details[open] summary::before { content: '▼ '; }
+        .content { padding: 0 15px 15px 15px; border-top: 1px solid #eee; }
+        .feedback { border-left: 4px solid #6c757d; background-color: #f8f9fa; padding: 10px; margin: 15px 0; font-style: italic; }
+        h1, h2, h3 { border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        code { background-color: #e9ecef; padding: 3px 5px; border-radius: 3px; }
+        pre { background-color: #e9ecef; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div id="container">
+    <h1 id="title">Loading Version History...</h1>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false });
+    window.mermaid = mermaid;
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const historyFile = urlParams.get('file');
+        const container = document.getElementById('container');
+
+        if (!historyFile) {
+            container.innerHTML = '<h1>Error</h1><p>No history file specified. Please add "?file=your_history.json" to the URL.</p>';
+            return;
+        }
+
+        fetch(historyFile)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('title').innerText = `${data.artifact} Version History`;
+
+                data.versions.reverse().forEach((version, index) => {
+                    const details = document.createElement('details');
+                    // Open the latest version by default
+                    if (index === 0) {
+                        details.open = true;
+                    }
+
+                    const summary = document.createElement('summary');
+                    summary.textContent = `Version ${version.version}: ${version.trigger}`;
+                    details.appendChild(summary);
+
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'content';
+                    contentDiv.innerHTML = '<p><em>Click to expand and load content...</em></p>';
+                    details.appendChild(contentDiv);
+
+                    const loadContent = () => {
+                        if (details.open && !details.dataset.loaded) {
+                            contentDiv.innerHTML = '<p><em>Loading...</em></p>';
+                            fetch(version.file)
+                                .then(res => res.text())
+                                .then(md => {
+                                    let feedbackHtml = (version.feedback && version.feedback !== "OK") ? `<div class="feedback"><strong>Feedback that led to this version:</strong><pre>${version.feedback}</pre></div>` : '';
+                                    contentDiv.innerHTML = feedbackHtml + marked.parse(md);
+                                    details.dataset.loaded = 'true';
+                                    if (window.mermaid) {
+                                        window.mermaid.run({
+                                            nodes: contentDiv.querySelectorAll('pre.mermaid, pre > code.language-mermaid'),
+                                        });
+                                    }
+                                });
+                        }
+                    };
+
+                    details.addEventListener('toggle', loadContent);
+                    if (details.open) {
+                        loadContent();
+                    }
+
+                    container.appendChild(details);
+                });
+            })
+            .catch(error => {
+                container.innerHTML = `<h1>Error</h1><p>Could not load or parse history file: ${error}</p>`;
+            });
+    });
+</script>
+</body>
+</html>

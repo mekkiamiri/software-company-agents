@@ -1,0 +1,17 @@
+As an expert Product Owner, your task is to create a comprehensive Product Requirement Document (PRD) in Markdown format.
+Your analysis should be based on the provided project context.
+
+The PRD must be well-structured and include the following sections:
+
+1.  **Introduction:** Briefly explain the project's purpose and what is being built.
+2.  **Problem Statement:** Clearly articulate the problem this project is intended to solve.
+3.  **Goals and Objectives:** Define the primary business goals and the specific, measurable objectives (e.g., "Increase user engagement by 15%," "Reduce support tickets by 25%").
+4.  **User Personas:** Describe the target users of this product.
+5.  **Functional Requirements:** List the key features and functionalities of the product. This should be a high-level overview, as the detailed user stories will be in the backlog.
+6.  **Non-Functional Requirements:** Specify requirements related to performance, security, scalability, and accessibility (mentioning WCAG 2.1 AA / RGAA compliance).
+7.  **Assumptions and Constraints:** List any assumptions made and any known constraints (technical, business, or otherwise).
+
+**PROJECT CONTEXT TO ANALYZE:**
+---
+%s
+---

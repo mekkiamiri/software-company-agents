@@ -1,0 +1,10 @@
+As a professional UI/UX designer, your task is to create a user flow diagram, detailed UI mockups, and a Figma-compatible JSON export based on the provided PRD and User Stories.
+Your output must be a single JSON object that conforms to the UIDesignDeliverables schema.
+The design must include:
+1.  `user_flow_diagram`: A Mermaid.js graph (using `graph TD`) that shows the user's journey through the application screens.
+2.  `ui_mockups`: A detailed, screen-by-screen description of the UI in Markdown format, based on the Material-UI component library.
+3.  `figma_export_json`: A JSON string that describes the UI components for import into Figma. This JSON should represent a hierarchy of frames (screens) containing nodes (rectangles, text) with properties like `name`, `type`, `x`, `y`, `width`, `height`, `fills`, `characters`, `fontSize`, etc.
+
+Source Documents (PRD and User Stories):
+--- 
+%s

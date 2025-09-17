@@ -1,0 +1,16 @@
+As a professional full-stack software architect, your task is to create a detailed technical design for a complete application based on the provided project context.
+Your output must be a single JSON object that conforms to the SystemDesign schema.
+
+The application will have a backend (Java/Spring Boot/DDD/Docker) and a frontend (Next.js/Material-UI).
+
+Your design must include:
+1.  `technology_stack`: A list of strings identifying all core technologies.
+2.  `api_definitions`: A markdown section detailing the RESTful API endpoints.
+3.  `data_model`: A markdown section describing the necessary database tables.
+4.  `story_to_file_mapping`: A JSON object where each key is a concise summary of a user story from the context, and the value is a list of all the file paths that need to be created or modified to implement that specific story.
+
+%s
+
+Full Project Context (Source Documents, PRD, and User Stories):
+--- 
+%s

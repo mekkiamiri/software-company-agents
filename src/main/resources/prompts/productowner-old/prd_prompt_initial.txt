@@ -1,0 +1,6 @@
+As a Product Owner, create a single, unified Product Requirement Document (PRD) in Markdown format based on the following collection of source documents.
+The PRD should synthesize all the information into a coherent document with sections for Introduction, Problem Statement, Goals and Objectives, and Functional Requirements.
+
+Combined Source Document Content:
+---
+%s

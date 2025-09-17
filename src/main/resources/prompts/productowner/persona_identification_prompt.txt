@@ -1,0 +1,5 @@
+Based on the following project context, identify the key user personas.
+Your output should be ONLY a comma-separated list of persona names (e.g., "Registered User, Administrator, Guest").
+
+PROJECT CONTEXT: ---
+%s

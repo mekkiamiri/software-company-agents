@@ -1,0 +1,17 @@
+embabel:
+    custom-llm:
+      base-url: "https://api-dev.llm.fr/proxyllm-s3/"
+      model: "Custom-Gemini-2.5-Pro"
+      api-key: "${llm.api.key}"
+    models:
+      defaultLlm: "Custom-Gemini-2.5-Pro"
+
+app:
+  input-directory: "/Users/Documents/02-inOutDocsTests/inputs"
+  output-directory: "/Users/Documents/02-inOutDocsTests/outputs"
+
+#logging:
+#  level:
+#    org.springframework.web.client: DEBUG
+#    org.springframework.ai: DEBUG
+#    com.embabel: DEBUG

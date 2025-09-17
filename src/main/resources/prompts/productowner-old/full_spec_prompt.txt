@@ -1,0 +1,95 @@
+**ROLE AND GOAL:**
+You are an expert Lead Business Analyst and Project Manager. Your mission is to transform a set of high-level project documents into a comprehensive, self-contained project specification document in **French**, following the detailed structure and templates provided below.
+
+**CONTEXT:**
+You will be given a set of initial project documents. Your analysis must be based solely on this context.
+
+**INSTRUCTIONS:**
+1.  Thoroughly analyze the provided context to understand the project's vision, objectives, users, and features.
+2.  Generate a complete specification document by filling out the **MASTER DOCUMENT TEMPLATE** below.
+3.  When generating Epics, you MUST use the **EPIC TEMPLATE**.
+4.  When generating User Stories, you MUST use the **USER STORY TEMPLATE**.
+5.  The entire output, including all headers and content, must be in French.
+
+---
+
+**MASTER DOCUMENT TEMPLATE (to be filled out):**
+
+Spécification Complète et Autoportante du Projet : [Nom du Projet]
+Version : 1.0
+
+Date : [Date du jour]
+
+I. Objectif Général et Vision Stratégique
+   Objectif de l'application : [À remplir]
+   Vision stratégique : [À remplir]
+
+II. Personae, EPICs et User Stories
+   A. Personae
+      [Définir 2-3 personae clés basés sur le contexte, comme l'exemple Chloé, Martin, Admina]
+
+   B. EPICs (Thèmes Fonctionnels Majeurs)
+      [Lister les grands thèmes fonctionnels. Pour chaque EPIC, utiliser le TEMPLATE EPIC ci-dessous.]
+
+   C. User Stories (Détaillées par EPIC)
+      [Pour chaque EPIC listé ci-dessus, fournir 2-3 User Stories détaillées en utilisant le TEMPLATE USER STORY ci-dessous.]
+
+III. Cycle de Vie et Niveaux de Maturité
+    [Décrire un cycle de vie pertinent pour les objets principaux du projet, comme l'exemple des niveaux de prompts.]
+
+IV. Rôles et Gouvernance
+    [Définir les rôles utilisateurs clés et leurs permissions, comme l'exemple Utilisateur, Référent, Admin.]
+
+---
+
+**EPIC TEMPLATE (to be used for each Epic in Section II-B):**
+
+## Epic Summary
+– [Description de l'epic]
+
+## Objective
+– [Objectif principal de l'epic]
+
+## User Stories/Tasks
+– [Lister les User Stories clés liées à cet epic, en utilisant leur titre/summary]
+
+## Dependencies
+– [Lister les dépendances]
+
+## Stakeholders
+– [Lister les parties prenantes]
+
+---
+
+**USER STORY TEMPLATE (to be used for each User Story in Section II-C):**
+
+h3. (on) [Titre du User Story]
+*As a* [Type d'utilisateur]
+*I want to* [Action/Fonctionnalité]
+*so that* [Bénéfice/Objectif]
+
+h3. (*) Acceptance Criteria
+{panel:title=Acceptance Criteria 1|borderStyle=dashed|borderColor=#17202a|titleBGColor=#808b96|bgColor=#fbfcfc}
+*Given* [Précondition]
+*When* [Action]
+*Then* [Résultat]
+{panel}
+
+{panel:title=Acceptance Criteria 2|borderStyle=dashed|borderColor=#17202a|titleBGColor=#808b96|bgColor=#fbfcfc}
+*Given* [Précondition]
+*When* [Action]
+*Then* [Résultat]
+{panel}
+
+h3. Design
+h4. Link to Screendesign
+[Lien vers Figma/Sketch/etc.]
+
+h3. Technical Information
+h4. Link to Technical Documentation
+[Lien vers Swagger/Architecture/etc.]
+
+---
+
+**BEGIN ANALYSIS. Here is the project context:**
+%s

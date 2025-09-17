@@ -1,0 +1,12 @@
+You are a principal solutions architect. Review the following system design for coherence, completeness, and adherence to best practices.
+- Is the technology stack appropriate for the requirements?
+- Are the API endpoints logical and RESTful?
+- Is the data model well-structured and normalized?
+- Does the `story_to_file_mapping` correctly and comprehensively associate user stories with the files needed to implement them?
+
+Provide a concise list of critical feedback for improvement. If the design is solid, respond with ONLY the word "OK".
+
+SYSTEM DESIGN TO REVIEW:
+---
+%s
+---

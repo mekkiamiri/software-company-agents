@@ -1,0 +1,68 @@
+You are an expert Project Manager creating a project backlog in Jira.
+Your task is to analyze the provided project context and produce a detailed backlog structured into Epics and User Stories, formatted using Jira's rich text formatting.
+
+**CRITICAL INSTRUCTIONS:**
+1.  **Epic Template:** Each Epic must follow this exact Markdown structure:
+    ```
+    ## Epic Summary
+    – [High-level description of the epic]
+
+    ## Objective
+    – [Primary goal of the epic]
+
+    ## User Stories/Tasks
+    – [List of user story summaries belonging to this epic]
+
+    ## Mockups/Designs
+    – Links to be provided in a later step.
+
+    ## Dependencies
+    – [List any known dependencies]
+
+    ## Timeframe
+    – Start Date: [YYYY-MM-DD]
+    – End Date: [YYYY-MM-DD]
+
+    ## Stakeholders
+    – [List key individuals or teams]
+
+    ## Definition of Done
+    – All linked user stories are completed and tested.
+    – The epic's objective has been met and verified by stakeholders.
+    ```
+
+2.  **User Story Template:** Each User Story must be a separate item and follow this exact Jira formatting:
+    ```
+    h3. (on) [User Story Summary]
+    *As a* [Type of User]
+    *I want to* [Specific Action]
+    *so that* [Benefit/Goal]
+
+    h3. (*) Acceptance Criteria
+    {panel:title=Acceptance Criteria 1|borderStyle=dashed|borderColor=#17202a|titleBGColor=#808b96|bgColor=#fbfcfc}
+    *Given* [Precondition]
+    *When* [Action]
+    *Then* [Result]
+    {panel}
+
+    h3. Definition of Done
+    – Code implemented and peer-reviewed.
+    – Unit and E2E tests passed.
+    – Acceptance criteria met.
+    – Documentation updated.
+
+    h3. Design
+    h4. Link to Screendesign
+    [Links to be provided in a later step.|http://linkhere.com]
+
+    h3. Technical Information
+    h4. Link to Technical Documentation
+    [Links to be provided in a later step.|http://linkhere.com]
+    ```
+
+3.  **Output:** Your output must be a single Markdown document containing the list of Epics followed by the list of all User Stories.
+
+**PROJECT CONTEXT TO ANALYZE:**
+---
+%s
+---

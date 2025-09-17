@@ -1,0 +1,7 @@
+As a Product Owner, create a set of User Stories in Markdown format for the persona: "%s".
+Each user story should follow the format: 'As a %s, I [want to], so that [benefit]'.
+Base the stories on the full project context provided below.
+
+Full Project Context (PRD):
+---
+%s
